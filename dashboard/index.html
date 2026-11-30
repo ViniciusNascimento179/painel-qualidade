@@ -155,6 +155,37 @@
 #aba-nps .nps-trilho {position:relative;overflow:visible}
 #aba-nps .nps-meta {position:absolute;bottom:-.18rem;height:1.05rem;width:2px;background:#753c11;transform:translateX(-1px)}
 @media(max-width:700px){#aba-nps #nps-unidades{padding:0 .4rem .8rem}}
+
+  :root {
+    --vc-ciano:#00c3f7; --vc-turquesa:#00dbba; --vc-azul:#37a4c7;
+    --brand:#14526b; --info:#08647e; --bg:#f1f7f9; --line:#d1e3e8;
+    --muted:#49646e; --ink:#16343f; --vc-claro:#e5f6fa;
+    --vc-faixa:linear-gradient(100deg,var(--vc-ciano),var(--vc-azul) 53%,var(--vc-turquesa));
+    --vc-fundo:linear-gradient(112deg,#103e54,#115968 78%,#106769);
+  }
+  body > header { padding:clamp(1rem,2.5vw,1.8rem); border-radius:14px; background:var(--vc-faixa) bottom/100% 5px no-repeat,var(--vc-fundo); }
+  body > header h1 { color:white; }
+  body > header p { color:#d9f2f6; }
+  .abas { border-bottom-color:#c6dfe6; }
+  .abas button:hover { color:var(--brand); background:var(--vc-claro); }
+  .abas button.ativa { background:var(--brand); color:white; border-bottom-color:var(--vc-ciano); }
+  .abas button:focus-visible { outline:3px solid #08647e; outline-offset:2px; }
+  .kpi:not(.ok):not(.bad):not(.warn) { border-top:3px solid var(--vc-azul); }
+  .painel th { background:#eaf5f8; color:#274e5e; }
+  .pilar:nth-child(3n+1) { border-top-color:var(--vc-ciano); }
+  .pilar:nth-child(3n+2) { border-top-color:var(--vc-turquesa); }
+  .pilar:nth-child(3n) { border-top-color:var(--vc-azul); }
+  .pilar-links a,.pilar li a { color:var(--info); }
+  .analise-critica { border-left-color:var(--vc-azul); }
+  #aba-jci { --jci-blue:var(--brand); }
+  #aba-jci .jci-selo,.ouv-titulo>span { background:var(--vc-claro); color:var(--brand); }
+  #aba-anahp { --marinho:var(--brand); --verde:var(--info); }
+  #aba-anahp .anahp-capa,#aba-nps header,#ouv-leituras .leit-topo { background:var(--vc-faixa) bottom/100% 4px no-repeat,var(--vc-fundo); }
+  #anahp-serie button::before { background:var(--vc-ciano); }
+  #anahp-serie button[aria-pressed="true"]::before { background:var(--vc-turquesa); }
+  .anahp-areas .barra { background:var(--vc-azul); }
+  #aba-nps .nps-trilho i { background:linear-gradient(90deg,var(--vc-azul),var(--vc-turquesa)); }
+  #aba-nps .nps-bloco h3 { background:var(--vc-claro); color:var(--brand); }
 </style>
 </head>
 <body>
