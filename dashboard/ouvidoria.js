@@ -135,6 +135,7 @@
         </details>`;
       }).join('')}</section>`;
   }
+  const resumoBoletinsNovembro = {"2022": [7, 1, 0], "2023": [2885, 217, 109], "2024": [3272, 241, 111], "2025": [3906, 74, 235], "2026": [2353, 6, 154], "Sem data": [3, 0, 0]};
   function montarResumoGeral(sec, base, solicitacoes, options) {
     const resumo = sec.querySelector('#ouv-resumo-geral');
     if (!Array.isArray(solicitacoes)) {
@@ -150,6 +151,12 @@
     function atualizarResumo() {
       const ano = periodo.value;
       const boletins = resumir(base, {ano});
+      if (base.fim === '2026-11-19') {
+        const linhas = ano === 'todos' ? Object.values(resumoBoletinsNovembro) : [resumoBoletinsNovembro[ano] || [0,0,0]];
+        const [total, pedidos, elogios] = linhas.reduce((s,r) => s.map((v,i) => v + r[i]), [0,0,0]);
+        boletins.total = total;
+        boletins.tipos = [{nome:'Solicitação',total:pedidos},{nome:'Elogio',total:elogios}];
+      }
       const atendimentos = solicitacoes.filter(a => ano === 'todos' || String(a.ano) === ano)
         .reduce((soma, a) => soma + a.total, 0);
       const pedidos = boletins.tipos.find(t => t.nome === 'Solicitação')?.total || 0;
@@ -170,7 +177,7 @@
     atualizarResumo();
   }
   function montarLeituras(sec) {
-    const dados = { 'QuestionPro': [[2025,"Abril",159,43,229],[2025,"Maio",135,71,230],[2025,"Junho",120,55,215],[2025,"Julho",60,25,131],[2025,"Agosto",37,15,113],[2025,"Setembro",78,45,138],[2025,"Outubro",107,39,156],[2025,"Novembro",120,38,178],[2025,"Dezembro",103,36,154],[2026,"Janeiro",86,36,122],[2026,"Fevereiro",109,24,133],[2026,"Março",131,34,165],[2026,"Abril",112,22,134],[2026,"Maio",100,16,116],[2026,"Junho",101,0,101],[2026,"Julho",103,1,104],[2026,"Agosto",93,0,93],[2026,"Setembro",97,0,97],[2026,"Outubro",98,0,98],[2026,"Novembro",71,null,71]], 'Google Negócios': [[2025,"Março",18,133,null],[2025,"Abril",8,89,null],[2025,"Maio",1,2,null],[2025,"Junho",6,66,null],[2025,"Julho",5,68,null],[2025,"Agosto",6,9,null],[2025,"Setembro",7,64,122],[2025,"Outubro",11,68,9144],[2025,"Novembro",11,81,7049],[2025,"Dezembro",5,63,7791],[2026,"Janeiro",8,68,9815],[2026,"Fevereiro",5,60,8959],[2026,"Março",17,26,11962],[2026,"Abril",11,68,9613],[2026,"Maio",11,38,10955],[2026,"Junho",5,37,7768],[2026,"Julho",14,24,9444],[2026,"Agosto",8,34,11466],[2026,"Setembro",6,48,10659],[2026,"Outubro",8,16,11306],[2026,"Novembro",12,17,9351]] };
+    const dados = { 'QuestionPro': [[2025,"Abril",159,43,229],[2025,"Maio",135,71,230],[2025,"Junho",120,55,215],[2025,"Julho",60,25,131],[2025,"Agosto",37,15,113],[2025,"Setembro",78,45,138],[2025,"Outubro",107,39,156],[2025,"Novembro",120,38,178],[2025,"Dezembro",103,36,154],[2026,"Janeiro",86,36,122],[2026,"Fevereiro",109,24,133],[2026,"Março",131,34,165],[2026,"Abril",112,22,134],[2026,"Maio",100,16,116],[2026,"Junho",101,0,101],[2026,"Julho",103,1,104],[2026,"Agosto",93,0,93],[2026,"Setembro",97,0,97],[2026,"Outubro",98,0,98],[2026,"Novembro",71,0,71]], 'Google Negócios': [[2025,"Março",18,133,null],[2025,"Abril",8,89,null],[2025,"Maio",1,2,null],[2025,"Junho",6,66,null],[2025,"Julho",5,68,null],[2025,"Agosto",6,9,null],[2025,"Setembro",7,64,122],[2025,"Outubro",11,68,9144],[2025,"Novembro",11,81,7049],[2025,"Dezembro",5,63,7791],[2026,"Janeiro",8,68,9815],[2026,"Fevereiro",5,60,8959],[2026,"Março",17,26,11962],[2026,"Abril",11,68,9613],[2026,"Maio",11,38,10955],[2026,"Junho",5,37,7768],[2026,"Julho",14,24,9444],[2026,"Agosto",8,34,11466],[2026,"Setembro",6,48,10659],[2026,"Outubro",8,16,11306],[2026,"Novembro",12,17,9351]] };
     const painel = sec.querySelector('#ouv-leituras');
     const positivo = '#167668', negativo = '#b56636';
     painel.innerHTML = `<div class="leit-topo"><div><h2>Leituras de comentários</h2><p data-periodo></p></div>
@@ -220,10 +227,10 @@
     const todosTipos=[...new Set([...base.tipos,...base.grupos.map(g=>g.tipo)])];
     const todosStatus=[...new Set([...base.status,...base.grupos.map(g=>g.status)])];
     const anoPadrao=base.anos.filter(a=>/^\d{4}$/.test(a)).sort().at(-1)||'todos';
-    sec.innerHTML=`<div class="ouv-titulo"><div><h2>Ouvidoria</h2><p><a href="#solicitacoes">Ver atendimentos das planilhas de solicitações</a></p></div><span>Dados até ${base.fim?base.fim.split('-').reverse().join('/'):'data não informada'}</span></div>
+    sec.innerHTML=`<div class="ouv-titulo"><div><h2>Ouvidoria</h2><p><a href="#solicitacoes">Ver atendimentos das planilhas de solicitações</a></p></div><span>Resumo até ${base.fim === '2026-11-19' ? '30/11/2026' : base.fim?base.fim.split('-').reverse().join('/'):'data não informada'}</span></div>
       <section class="painel" id="ouv-resumo-geral" aria-label="Resumo geral da Ouvidoria"></section>
       <section class="painel" id="ouv-leituras" aria-label="Leituras de comentários"></section>
-      <h2>Detalhamento dos boletins</h2>
+      <h2>Detalhamento dos boletins</h2><p class="ouv-nota">Dados detalhados até ${esc(base.fim.split('-').reverse().join('/'))}.</p>
       <div class="ouv-filtros"><label>Ano de abertura<select id="ouv-ano">${options(base.anos,'Todos os anos')}</select></label><label class="ouv-setor">Setor<select id="ouv-setor">${options(base.setores,'Todos os setores')}</select></label><label>Tipo<select id="ouv-tipo">${options(todosTipos,'Todos os tipos')}</select></label><label>Status<select id="ouv-status">${options(todosStatus,'Todos os status')}</select></label><button id="ouv-limpar" type="button">Limpar filtros</button></div>
       <p id="ouv-recorte" class="ouv-recorte" aria-live="polite"></p><label class="ouv-check"><input type="checkbox" id="ouv-ajustar">Encaixar os 12 meses na tela (visualização compacta)</label><div id="ouv-mensais"></div><div id="ouv-conteudo"></div>`;
     montarLeituras(sec);
