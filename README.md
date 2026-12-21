@@ -169,3 +169,11 @@ de apontamentos do recorte.
 Testes: `python -m unittest discover -s scripts -p 'test_*.py'` e
 `node scripts/test_analises.cjs`. Ambos também são executados antes da publicação.
 
+
+## Painel HVC (notificações e indicadores)
+
+`dashboard/painel-hvc/` é um painel independente, publicado em `painel-hvc/` no mesmo site
+e ligado pela barra de abas. Ele lê `painel-hvc/data/*.json`, gerados a partir da planilha
+"Dashboard_Indicadores_Qualidade HVC" (indicadores, notificações, Protocolos de Londres,
+Ouvidoria e calendário). Os números de BO da Ouvidoria são removidos antes da publicação,
+como na aba Ocorrências da Ouvidoria. Não há nomes de pacientes nos dados.
