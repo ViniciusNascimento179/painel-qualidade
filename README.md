@@ -89,6 +89,22 @@ relatos livres não são publicados nem classificados por suposição. Campos
 ausentes permanecem “Não informado”. Reexecute sempre com as duas fontes;
 o importador impede remover o histórico inadvertidamente ao omitir a opção.
 
+## Auditorias ONAs
+
+A aba compara as manutenções ONA de 2026 da Oncologia do Hospital Vera Cruz, do Centro
+Médico São Camilo e do Centro Médico Indaiatuba, pelo Manual OPSS 2022. O arquivo
+`dashboard/ona-dados.js` contém contagens por subseção e nível, assuntos das parciais e um
+resumo dos Não Conformes. CNPJ, CNES, textos dos requisitos e observações dos avaliadores
+não são publicados, e os relatórios originais não devem ser adicionados ao repositório.
+
+```bash
+python scripts/importa_ona.py --oncologia "relatorio1.xls" --sao-camilo "relatorio2.xls" --indaiatuba "relatorio3.xls"
+node scripts/test_ona.cjs
+```
+
+Os assuntos são agrupados pela equipe em `TEMAS`, no importador. Um relatório novo exige
+revisar esse agrupamento e o resumo dos Não Conformes.
+
 ## Atualização diária por pasta local
 
 A tarefa recorrente no Codex consulta a pasta **Dados dos Painéis** na Área de

@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="analise.css?v=e4b90b5a5c6795a5">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 <link rel="stylesheet" href="rounds-gaps.css">
+<link rel="stylesheet" href="ona.css">
 <style>
   :root {
     --bg: #f1f5f9; --card: #ffffff; --ink: #0f172a; --muted: #64748b;
@@ -209,6 +210,7 @@
   <button data-aba="huddle">📢 Huddle</button>
   <button data-aba="watcher">🛏️ Watcher</button>
   <button data-aba="jci">📋 JCI + Comitês</button>
+  <button data-aba="ona">🏅 Auditorias ONAs</button>
   <button data-aba="sip-cme">🏥 SIP — CME</button>
   <button data-aba="nps">NPS</button>
   <button data-aba="ouvidoria">💬 Ocorrências da Ouvidoria</button>
@@ -333,6 +335,7 @@
   <section id="aba-huddle" class="aba"></section>
   <section id="aba-watcher" class="aba"></section>
   <section id="aba-jci" class="aba"></section>
+  <section id="aba-ona" class="aba"></section>
   <section id="aba-sip-cme" class="aba"></section>
   <section id="aba-nps" class="aba" aria-labelledby="titulo-nps"><header><div><p>Experiência do paciente</p><h1 id="titulo-nps">Painel NPS</h1></div><div class="nps-kpis"><div><b id="nps-respostas"></b><span>Respostas no período</span></div><div><b id="nps-jornadas"></b><span>Jornadas com respostas</span></div></div></header><section><div class="filtros"><label>Ano<select id="nps-ano"></select></label><label>Mês<select id="nps-mes"></select></label><label>Unidade<select id="nps-unidade"></select></label><label>Público<select id="nps-publico"></select></label></div><div class="intro"><h2 id="nps-periodo"></h2><p>Cada unidade reúne suas jornadas em ordem de NPS mensal. A marca na barra indica a meta anual. YTD é o NPS acumulado até o mês selecionado. Um traço indica dado indisponível.</p></div><p id="nps-nota" hidden>Em junho de 2026, os títulos das colunas aparecem deslocados na planilha. A leitura adotada para U, V e W foi NPS mensal, respostas e NPS acumulado, respectivamente.</p><p id="nps-vazio" hidden>Nenhum registro para esta seleção.</p><div id="nps-unidades"></div><template id="nps-modelo"><section class="nps-bloco"><h3></h3><div class="tabela"><table><thead><tr><th scope="col">Jornada</th><th scope="col">NPS mensal</th><th scope="col">Respostas</th><th scope="col">Meta anual</th><th scope="col">NPS YTD</th></tr></thead><tbody></tbody></table></div></section></template></section></section>
   <section id="aba-ouvidoria" class="aba"></section>
@@ -735,6 +738,8 @@ RENDER.jci = function(){
 <script src="jci-dados.js?v=c83e964c03cf33a4"></script>
 <script src="jci-core.js?v=05c7892eab481df0"></script>
 <script src="jci.js?v=9a06bb7934e577bc"></script>
+<script src="ona-dados.js"></script>
+<script src="ona.js"></script>
 <script src="anahp-2025-2026.js?v=1"></script>
 <script>
 RENDER.anahp = function () {

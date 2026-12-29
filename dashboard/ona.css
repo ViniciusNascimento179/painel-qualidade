@@ -1,0 +1,45 @@
+#aba-ona .ona-titulo { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:18px; }
+#aba-ona .ona-titulo h2 { color:var(--brand); font-size:1.3rem; margin-bottom:5px; }
+#aba-ona .ona-titulo p, #aba-ona .ona-nota { color:var(--muted); font-size:.88rem; line-height:1.6; }
+#aba-ona .ona-titulo > span { padding:8px 12px; border-radius:8px; background:var(--vc-claro); color:var(--brand); font-size:.82rem; font-weight:600; }
+#aba-ona .ona-periodo { margin-bottom:14px; }
+#aba-ona .ona-unidades { grid-template-columns:repeat(3,minmax(0,1fr)); }
+#aba-ona .ona-unidades .detalhe { line-height:1.5; }
+#aba-ona .ona-grade { grid-template-columns:repeat(2,minmax(0,1fr)); }
+#aba-ona .painel { min-width:0; }
+#aba-ona .ona-rolagem { overflow-x:auto; }
+#aba-ona .ona-legenda-tabela { margin:-4px 0 10px; }
+#aba-ona th { position:static; }
+#aba-ona :is(tbody,tfoot) th[scope=row] { background:transparent; color:var(--ink); font-weight:500; }
+#aba-ona tfoot :is(th,td) { background:#f4fafc; color:var(--muted); font-size:.82rem; }
+#aba-ona .ona-total :is(th[scope=row],td) { font-weight:700; border-top:2px solid var(--line); }
+#aba-ona .ona-n { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+#aba-ona .ona-vazia { color:var(--muted); }
+#aba-ona .ona-legenda { display:flex; flex-wrap:wrap; gap:6px 16px; font-size:.82rem; color:var(--muted); margin-bottom:10px; }
+#aba-ona .ona-legenda i { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; }
+#aba-ona .ona-grupo + .ona-grupo { margin-top:14px; }
+#aba-ona .ona-grupo h3 { font-size:.88rem; color:var(--ink); margin-bottom:4px; }
+#aba-ona .ona-linha { display:grid; grid-template-columns:26px minmax(0,1fr) 88px; align-items:center; gap:10px; padding:4px 0; font-size:.85rem; }
+#aba-ona .ona-linha > span:first-child { color:var(--muted); }
+#aba-ona .ona-trilho { display:flex; gap:2px; height:14px; }
+#aba-ona .ona-trilho i { display:block; height:100%; }
+#aba-ona .ona-trilho i:last-child { border-radius:0 4px 4px 0; }
+#aba-ona :is(.ona-legenda,.ona-trilho) .pc { background:var(--warn); }
+#aba-ona :is(.ona-legenda,.ona-trilho) .nc { background:var(--bad); }
+#aba-ona .ona-valor { font-variant-numeric:tabular-nums; white-space:nowrap; }
+#aba-ona .ona-ncs { list-style:none; }
+#aba-ona .ona-ncs li { display:grid; grid-template-columns:auto minmax(0,1fr); gap:14px; align-items:start; padding:12px 0; border-bottom:1px solid var(--line); line-height:1.5; font-size:.9rem; }
+#aba-ona .ona-ncs li:last-child { border-bottom:0; padding-bottom:0; }
+#aba-ona .ona-ncs small { color:var(--muted); }
+#aba-ona .ona-calculo { margin-bottom:14px; }
+#aba-ona .ona-calculo summary { cursor:pointer; color:var(--brand); font-weight:600; font-size:.92rem; }
+#aba-ona .ona-calculo ul { padding:10px 0 0 20px; font-size:.87rem; line-height:1.7; }
+#aba-ona :focus-visible { outline:3px solid #08647e; outline-offset:2px; }
+@media(max-width:800px) { #aba-ona .ona-grade { grid-template-columns:minmax(0,1fr); } }
+@media(max-width:650px) {
+  #aba-ona .ona-unidades { grid-template-columns:minmax(0,1fr); }
+  #aba-ona table { font-size:.78rem; }
+  #aba-ona :is(th,td) { padding:8px 5px; }
+  #aba-ona .ona-ncs li { grid-template-columns:minmax(0,1fr); gap:6px; }
+  #aba-ona .ona-ncs .badge { justify-self:start; }
+}
