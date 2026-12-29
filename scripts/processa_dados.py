@@ -181,6 +181,30 @@ def painel_inspecoes(df: pd.DataFrame) -> dict:
 # --------------------------------------------------------------------------- #
 # 2/3/4. Rounds + Interações Rounds + Interações Round
 # --------------------------------------------------------------------------- #
+CATEGORIAS_ROUNDS = {
+    "infra e hotelaria": "Infra e Hotelaria", "assistencial": "Assistencial",
+    "fluxo do paciente": "Fluxo do Paciente", "assistencial medico": "Assistencial Médico",
+    "sistemas de informacao": "Sistemas de Informação", "sistemas informacoes": "Sistemas de Informação",
+}
+
+
+def assuntos_rounds(d: pd.DataFrame) -> dict:
+    """Contagem por ano, categoria e assunto, com um valor para cada mês."""
+    if "Interação" not in d.columns:
+        return {}
+    x = pd.DataFrame({
+        "ano": d["Ano"], "mes": d["mes_n"],
+        "categoria": d["Categoria"].map(lambda c: CATEGORIAS_ROUNDS.get(_norm(c), c)),
+        "assunto": d["Interação"].fillna("Não informado").astype(str).str.strip().map(lambda s: s[:1].upper() + s[1:]),
+    })
+    saida: dict = {}
+    for (ano, cat, assunto), g in x.groupby(["ano", "categoria", "assunto"]):
+        n = g["mes"].value_counts()
+        saida.setdefault(int(ano), []).append(
+            {"categoria": cat, "assunto": assunto, "meses": [int(n.get(m, 0)) for m in range(1, 13)]})
+    return saida
+
+
 def painel_rounds(rounds: pd.DataFrame, detalhe: pd.DataFrame) -> dict:
     r = rounds.copy()
     r = r.dropna(subset=["Setores"])
@@ -241,7 +265,7 @@ def painel_rounds(rounds: pd.DataFrame, detalhe: pd.DataFrame) -> dict:
     d["mes_n"] = d["mes_n"].astype(int)
     print(f"[rounds] interações: {len(detalhe)} -> {len(d)} com ano válido")
 
-    interacoes = {"anos": sorted(int(a) for a in d["Ano"].unique()), "por_ano": {}}
+    interacoes = {"anos": sorted(int(a) for a in d["Ano"].unique()), "por_ano": {}, "assuntos": assuntos_rounds(d)}
     for a in interacoes["anos"]:
         da = d[d["Ano"] == a]
         cats = [{"categoria": c, "total": int(n)} for c, n in da["Categoria"].value_counts().items()]

@@ -1,0 +1,26 @@
+.rg-meses { flex-wrap: wrap; }
+.rg-rolagem { overflow-x: auto; }
+.rg-top caption { text-align: left; font-weight: 600; font-size: .95rem; color: var(--ink); padding: 4px 0 8px; }
+.painel .rg-top tbody th { background: none; color: var(--ink); font-weight: 600; position: static; }
+.painel .rg-top thead th { position: static; }
+.painel .rg-n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rg-infra { --rg: #5aaeea; --rg-claro: #e3f1fc; }
+.rg-assist { --rg: #ee8585; --rg-claro: #fde9e9; }
+.rg-fluxo { --rg: #cf639b; --rg-claro: #fae5f0; }
+.rg-medico { --rg: #95b954; --rg-claro: #eef5e0; }
+.rg-sistemas { --rg: #efb07c; --rg-claro: #fdf0e4; }
+.rg-marca { display: inline-block; width: .7rem; height: .7rem; border-radius: 3px; background: var(--rg); margin-right: .5rem; }
+.rg-categorias { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
+.rg-cat { border: 1px solid var(--line); border-top: 5px solid var(--rg); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+.painel .rg-cat th { background: var(--rg-claro); color: var(--ink); position: static; font-size: .9rem; vertical-align: bottom; }
+.painel .rg-cat th.rg-n { font-size: 1.15rem; }
+.rg-barra { display: block; height: 5px; min-width: 3px; margin-top: 5px; border-radius: 3px; background: var(--rg); }
+.rg-pe { margin-top: auto; padding: 8px 10px; font-size: .78rem; color: var(--muted); }
+.rg-pe p + p { margin-top: 4px; }
+.rg-elogio { color: var(--ok); }
+.rg-nota { margin-top: 14px; font-size: .82rem; color: var(--muted); line-height: 1.5; }
+@media (max-width: 1100px) { .rg-categorias { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); } }
+@media (max-width: 600px) {
+  .painel .rg-top :is(th, td) { padding: 8px 5px; }
+  .rg-top :is(th, td):nth-child(4) { display: none; }
+}

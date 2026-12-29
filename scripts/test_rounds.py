@@ -27,6 +27,20 @@ class RoundsTests(unittest.TestCase):
         self.assertEqual(result["por_ano"][0]["pendentes"], 4)
         self.assertEqual(result["evolucao"][2024][1]["pendentes"], 0)
 
+    def test_assuntos_unificam_grafias_e_separam_meses(self):
+        rounds = pd.DataFrame([["Equipe", "Setor A", 2026, "Janeiro", 1, 1, 0]],
+                              columns=["Responsáveis", "Setores", "Ano", "Meses", "Realizados", "Previstos", "Pendentes"])
+        detail = pd.DataFrame([
+            [2026, "Sistemas Informações", "Setor A", "Janeiro", "Q24"],
+            [2026, "Sistemas de Informação", "Setor A", "Março", "Q24"],
+            [2026, "Assistencial", "Setor A", "Março", "elogio Assistencial"],
+        ], columns=["Ano", "Categoria", "Setor", "Mês", "Interação"])
+        itens = {(i["categoria"], i["assunto"]): i["meses"] for i in painel_rounds(rounds, detail)["interacoes"]["assuntos"][2026]}
+        self.assertEqual(itens, {
+            ("Sistemas de Informação", "Q24"): [1, 0, 1] + [0] * 9,
+            ("Assistencial", "Elogio Assistencial"): [0, 0, 1] + [0] * 9,
+        })
+
     @staticmethod
     def calculate(rows):
         rounds = pd.DataFrame(rows, columns=["Responsáveis", "Setores", "Ano", "Meses", "Realizados", "Previstos", "Pendentes"])

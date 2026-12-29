@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="ouvidoria.css?v=566f535d31e628d9">
 <link rel="stylesheet" href="analise.css?v=e4b90b5a5c6795a5">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="rounds-gaps.css">
 <style>
   :root {
     --bg: #f1f5f9; --card: #ffffff; --ink: #0f172a; --muted: #64748b;
@@ -343,6 +344,8 @@
 
 <script src="data.js?v=678ca94f246c8b7b"></script>
 <script src="consolidado-20261130.js"></script>
+<script src="rounds-assuntos.js"></script>
+<script src="rounds-gaps.js"></script>
 <script>
 /* ============================== utilidades ============================== */
 const fmt = n => Number(n).toLocaleString('pt-BR');
@@ -490,12 +493,12 @@ RENDER.rounds = function(){
       <div class="kpi info"><div class="rotulo">Interações registradas (${a})</div><div class="valor">${fmt(INT.total)}</div><div class="detalhe">em ${INT.setores.length} setores</div></div>`;
 
     document.getElementById('rd-graficos').innerHTML = `
+      <div class="painel full" id="rd-gaps"></div>
       <div class="painel full"><h2>Realizados x previstos por ano</h2><div class="canvas-wrap"><canvas id="g-rd-anos"></canvas></div></div>
       <div class="painel full"><h2>Rounds por mês em ${a}</h2><div class="canvas-wrap"><canvas id="g-rd-evol"></canvas></div></div>
       <div class="painel"><h2>% de realização por setor (${a})</h2><div class="canvas-wrap alto"><canvas id="g-rd-setores"></canvas></div></div>
-      <div class="painel"><h2>Interações por categoria (${a})</h2><div class="canvas-wrap"><canvas id="g-rd-cats"></canvas></div></div>
-      <div class="painel full"><h2>Interações por mês — top 5 categorias (${a})</h2><div class="canvas-wrap"><canvas id="g-rd-mes"></canvas></div></div>
       <div class="painel"><h2>Interações por setor (${a})</h2><div class="canvas-wrap alto"><canvas id="g-rd-int-setor"></canvas></div></div>
+      <div class="painel full"><h2>Interações por mês — top 5 categorias (${a})</h2><div class="canvas-wrap"><canvas id="g-rd-mes"></canvas></div></div>
       <div class="painel full"><h2>Desempenho por responsável (${a})</h2>
         <div style="max-height:380px; overflow:auto;">
           <table>
@@ -511,7 +514,7 @@ RENDER.rounds = function(){
       </div>`;
 
     // destrói gráficos do ano anterior antes de recriar
-    ['g-rd-anos','g-rd-evol','g-rd-setores','g-rd-cats','g-rd-mes','g-rd-int-setor'].forEach(id => {
+    ['g-rd-anos','g-rd-evol','g-rd-setores','g-rd-mes','g-rd-int-setor'].forEach(id => {
       const c = Chart.getChart(id); if (c) c.destroy();
     });
 
@@ -533,8 +536,7 @@ RENDER.rounds = function(){
          backgroundColor: set.map(s => s.pct >= 80 ? '#16a34a' : s.pct >= 50 ? '#d97706' : '#dc2626') }],
       { indexAxis: 'y', plugins: { legend: { display: false } } });
 
-    novoGrafico('g-rd-cats', 'doughnut', INT.categorias.map(c => c.categoria),
-      [{ data: INT.categorias.map(c => c.total), backgroundColor: INT.categorias.map((_,i) => cor(i)) }]);
+    RoundsGaps.montar(document.getElementById('rd-gaps'), a, R.interacoes.assuntos ? { por_ano: R.interacoes.assuntos } : ROUNDS_ASSUNTOS, INT.meses);
 
     novoGrafico('g-rd-mes', 'line', INT.mes_categoria.meses,
       INT.mes_categoria.series.map((s,i) => ({ label: s.categoria, data: s.valores, borderColor: cor(i), tension: .3 })));
